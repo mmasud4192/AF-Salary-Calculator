@@ -19,5 +19,12 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "id": "/AF-Salary-Calculator/",
+  "categories": [
+    "finance",
+    "utilities"
+  ],
+  "lang": "bn",
+  "dir": "ltr"
 }
