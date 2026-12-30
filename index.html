@@ -1,0 +1,975 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>সশস্ত্র বাহিনী বেতন ক্যালকুলেটর</title>
+
+<style>
+:root{
+--bg:#e8e4cc;
+--card:#faf8ec;
+--text:#1c2416;
+--muted:#5b6448;
+--olive:#4b5a2a;
+--olive-d:#27320f;
+--gold:#d4a72c;
+--border:#cbc4a0;
+--cream:#f5f0d6;
+color-scheme:light;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+font-family:'Noto Sans Bengali',system-ui,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+min-height:100vh;
+}
+.hero{
+text-align:center;
+padding:25px 16px 40px;
+background:linear-gradient(160deg,var(--olive-d),var(--olive));
+color:var(--cream);
+border-radius:0 0 30px 30px;
+}
+.hero-art{
+display:block;
+width:100%;
+max-width:560px;
+height:190px;
+object-fit:cover;
+object-position:center 24%;
+margin:0 auto 14px;
+border:2px solid var(--gold);
+border-radius:16px;
+}
+.hero h1{font-size:1.4rem;font-weight:800}
+.hero p{font-size:.9rem;margin-top:5px}
+.stars{color:var(--gold);letter-spacing:8px;margin-top:10px}
+main{
+max-width:560px;
+margin:-22px auto 0;
+padding:0 14px 34px;
+position:relative;
+}
+.card{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:18px;
+padding:18px;
+margin-bottom:14px;
+box-shadow:0 10px 26px rgba(0,0,0,.12);
+}
+.step{
+font-weight:700;
+font-size:.92rem;
+color:var(--olive);
+margin-bottom:6px;
+display:flex;
+align-items:center;
+gap:8px;
+}
+.step b{
+display:inline-grid;
+place-items:center;
+width:24px;
+height:24px;
+border-radius:50%;
+background:var(--olive);
+color:white;
+font-size:.8rem;
+}
+select,input.num-in{
+width:100%;
+font:inherit;
+font-size:1rem;
+color:var(--text);
+background:var(--bg);
+border:1.5px solid var(--border);
+border-radius:12px;
+padding:12px 14px;
+margin-bottom:14px;
+}
+select:focus,input:focus,button:focus{
+outline:3px solid var(--gold);
+outline-offset:1px;
+}
+.field-gap{margin-top:4px}
+.reset-btn{
+width:100%;
+margin-top:14px;
+padding:12px;
+border-radius:12px;
+border:1.5px solid var(--border);
+background:var(--bg);
+color:var(--text);
+font:inherit;
+font-weight:700;
+cursor:pointer;
+}
+.res{text-align:center}
+.rank-name{
+font-size:.9rem;
+color:var(--muted);
+font-weight:600;
+margin-bottom:4px;
+}
+.amount{
+font-size:2.5rem;
+font-weight:800;
+color:var(--olive);
+line-height:1.3;
+font-variant-numeric:tabular-nums;
+}
+.tag{
+display:inline-block;
+margin-top:6px;
+padding:4px 14px;
+border-radius:99px;
+font-size:.78rem;
+font-weight:700;
+background:var(--gold);
+color:#1c2416;
+}
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:16px;
+text-align:left;
+}
+.mini{
+background:var(--bg);
+border:1px solid var(--border);
+border-radius:14px;
+padding:11px 12px;
+}
+.mini small{
+display:block;
+color:var(--muted);
+font-size:.75rem;
+}
+.mini b{font-size:1rem}
+.breakdown{
+margin-top:14px;
+text-align:left;
+background:var(--bg);
+border:1px solid var(--border);
+border-radius:14px;
+padding:12px;
+}
+.breakdown-h{
+font-size:.84rem;
+font-weight:700;
+color:var(--olive);
+margin-bottom:8px;
+}
+.breakdown-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px 12px;
+font-size:.8rem;
+}
+.breakdown-row{
+display:flex;
+justify-content:space-between;
+gap:8px;
+padding:4px 0;
+border-bottom:1px dashed var(--border);
+}
+.breakdown-row span{color:var(--muted)}
+.breakdown-row strong{font-variant-numeric:tabular-nums}
+.hint{
+text-align:center;
+color:var(--muted);
+padding:18px 6px;
+font-weight:600;
+}
+.chart-h{
+font-weight:700;
+font-size:.88rem;
+margin:18px 0 8px;
+color:var(--olive);
+}
+.chart{
+display:flex;
+align-items:flex-end;
+gap:3px;
+height:130px;
+border-bottom:2px solid var(--border);
+}
+.bar{
+flex:1;
+min-width:4px;
+background:var(--olive);
+opacity:.45;
+border-radius:4px 4px 0 0;
+}
+.bar.on{opacity:1;background:var(--gold)}
+.axis{
+display:flex;
+gap:3px;
+margin-top:4px;
+font-size:.62rem;
+color:var(--muted);
+}
+.axis span{flex:1;text-align:center}
+details.card summary{
+cursor:pointer;
+font-weight:700;
+color:var(--olive);
+}
+.tbl{
+overflow-x:auto;
+margin-top:12px;
+}
+table{
+border-collapse:collapse;
+width:100%;
+min-width:640px;
+font-size:.74rem;
+}
+th,td{
+border:1px solid var(--border);
+padding:5px;
+text-align:center;
+white-space:nowrap;
+}
+th{background:var(--olive-d);color:white}
+td.hl{background:var(--gold);color:#1c2416;font-weight:800}
+.foot{
+text-align:center;
+font-size:.78rem;
+color:var(--muted);
+padding:8px;
+}
+.dev{
+display:inline-block;
+margin-top:10px;
+padding:8px 16px;
+border-radius:99px;
+background:var(--olive-d);
+color:white;
+font-weight:700;
+}
+.dev i{font-style:normal;color:var(--gold)}
+</style>
+</head>
+
+<body>
+
+<header class="hero">
+
+<img class="hero-art"
+src="11armed_forces_banner.jpg"
+alt="বাংলাদেশের পতাকা ও তিন বাহিনী">
+
+<h1>সশস্ত্র বাহিনী বেতন ক্যালকুলেটর</h1>
+
+<p>পদবি, মূল বেতন, চাকরির বছর ও ভাতা নির্বাচন করুন</p>
+
+<div class="stars">★ ★ ★</div>
+
+</header>
+
+<main>
+
+<section class="card">
+
+<div class="step"><b>১</b> আপনার পদবি</div>
+<select id="rank">
+<option value="">— পদবি বেছে নিন —</option>
+</select>
+
+<div id="yWrap" hidden>
+<div class="step"><b>২</b> চাকরির বছর</div>
+<select id="year"></select>
+</div>
+
+<div id="houseWrap" hidden>
+
+<!-- নতুন মূল বেতন ইনপুট -->
+
+<div class="field-gap">
+<div class="step"><b>৩</b> মূল বেতন নিজে লিখুন (৳)</div>
+
+<input
+id="customBasic"
+type="text"
+inputmode="decimal"
+placeholder="মূল বেতন লিখুন"
+class="num-in"
+aria-label="মূল বেতন">
+</div>
+
+<div class="step"><b>৪</b> বেসিকের অংশ (%)</div>
+
+<select id="basicShare">
+<option value="100">১০০% (সম্পূর্ণ বেসিক)</option>
+<option value="75">৭৫% বেসিক</option>
+<option value="50">৫০% বেসিক</option>
+</select>
+
+<div class="step"><b>৫</b> বাসা ভাড়া</div>
+
+<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap">
+
+<select id="houseType" style="width:auto;flex:0 0 auto;margin-bottom:0">
+<option value="percent">পার্সেন্ট (%)</option>
+<option value="amount">টাকা (৳)</option>
+</select>
+
+<input
+id="houseRent"
+type="text"
+inputmode="decimal"
+placeholder="১০ থেকে ১০০ লিখুন"
+class="num-in"
+style="flex:1;min-width:100px;margin-bottom:0">
+
+<select id="houseMode" style="width:auto;margin-bottom:0">
+<option value="none">০%</option>
+<option value="add">যোগ (+)</option>
+<option value="deduct">কর্তন (-)</option>
+</select>
+
+</div>
+
+<small id="rentMsg" style="color:var(--muted);display:block;margin-bottom:12px"></small>
+
+<!-- ভাতা ইনপুট -->
+
+<div class="field-gap">
+<div class="step"><b>৬</b> সু-আচরণ (৳)</div>
+<input id="goodConduct" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>৭</b> দক্ষতা ভাতা (৳)</div>
+<input id="skillAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>৮</b> প্রতিরক্ষা ভাতা (৳)</div>
+<input id="defenseAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>৯</b> চিকিৎসা ভাতা (৳)</div>
+<input id="medicalAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>১০</b> টিফিন ভাতা (৳)</div>
+<input id="tiffinAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>১১</b> যাতায়াত ভাতা (৳)</div>
+<input id="transportAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>১২</b> শিক্ষা ভাতা (৳)</div>
+<input id="educationAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>১৩</b> মোবাইল ভাতা (৳)</div>
+<input id="mobileAllowance" type="text" inputmode="decimal" placeholder="টাকার পরিমাণ লিখুন" class="num-in">
+</div>
+
+<!-- নতুন অন্যান্য ভাতা -->
+
+<div class="field-gap">
+<div class="step"><b>১৪</b> অন্যান্য ভাতা (৳)</div>
+<input
+id="otherAllowance"
+type="text"
+inputmode="decimal"
+placeholder="অন্যান্য ভাতার পরিমাণ লিখুন"
+class="num-in">
+</div>
+
+<div class="field-gap">
+<div class="step"><b>১৫</b> অন্যান্য কর্তন (৳)</div>
+<input
+id="otherDeduction"
+type="text"
+inputmode="decimal"
+placeholder="কর্তনের পরিমাণ লিখুন"
+class="num-in"
+style="margin-bottom:0">
+</div>
+
+<button type="button" id="resetBtn" class="reset-btn">
+🔄 সব ভাতা, বেসিক ও কর্তন রিসেট করুন
+</button>
+
+</div>
+</section>
+
+<section class="card" id="out" aria-live="polite">
+<p class="hint">👆 উপরে থেকে আপনার পদবি বেছে নিন</p>
+</section>
+
+<details class="card">
+<summary>📋 পুরো বেতন স্কেল দেখুন</summary>
+<div class="tbl">
+<table id="full"></table>
+</div>
+<p style="font-size:.76rem;margin-top:8px;color:var(--muted)">
+* সর্বনিম্ন বেতন · ** সর্বোচ্চ বেতন
+</p>
+</details>
+
+<footer class="foot">
+
+<p>
+⚠️ এটি একটি আনুমানিক বেতন ক্যালকুলেটর।
+সরকারি আদেশ ও প্রযোজ্য নিয়ম অনুযায়ী চূড়ান্ত বেতন নির্ধারিত হবে।
+</p>
+
+<div class="dev"> Developer: <i>Lcpl Zakir</i></div>
+<div class="dev"> App Update: <i>Lcpl Masud</i></div>
+</footer>
+
+</main>
+
+<script>
+
+const D='০১২৩৪৫৬৭৮৯';
+
+const bn=s=>String(s).replace(/\d/g,d=>D[d]);
+
+const fmt=n=>{
+const num=Number(n)||0;
+const neg=num<0;
+const clean=Number(Math.abs(num).toFixed(6));
+const [a,b]=String(clean).split('.');
+const last=a.slice(-3);
+const first=a.slice(0,-3);
+const result=first
+?first.replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+last
+:last;
+return (neg?'- ':'')+bn(result)+(b?'.'+bn(b):'');
+};
+
+const TAKA='৳ ';
+
+const $=id=>document.getElementById(id);
+
+const RANKS=[
+{n:'এনসি(ই) ও সমতুল্য',s:'এনসি(ই)',c:0},
+{n:'সৈনিক ও সমতুল্য',s:'সৈনিক',c:1},
+{n:'ল্যাঃ কর্পোঃ (ল্যান্স কর্পোরাল) ও সমতুল্য',s:'ল্যাঃ কর্পো.',c:2},
+{n:'কর্পোরাল ও সমতুল্য',s:'কর্পোরাল',c:3},
+{n:'সার্জেন্ট / আর্টিফিসার-৪ ও সমতুল্য',s:'সার্জেন্ট',c:4},
+{n:'ওয়ারেন্ট অফিসার / আর্টিফিসার-৩ ও সমতুল্য',s:'ওয়াঃ অফিঃ',c:5},
+{n:'সিনিয়র ওয়ারেন্ট অফিসার / আর্টিফিসার-১ ও ২ ও সমতুল্য',s:'সিনিঃ ওয়াঃ',c:6},
+{n:'চিফ আর্টিফিসার ও সমতুল্য',s:'চিফ আর্টি.',c:7},
+{n:'মাস্টার ওয়ারেন্ট অফিসার ও সমতুল্য',s:'মাঃ ওয়াঃ',c:8},
+{n:'রিক্রুট / এসি-২',fixed:21400},
+{n:'অনারারি লেফটেন্যান্ট ও সমতুল্য',fixed:105100},
+{n:'অনারারি ক্যাপ্টেন ও সমতুল্য',fixed:108800}
+];
+
+const S=[
+["21000*","21400*"],
+["22050","22470"],
+["23150","23490","23500*","24000*"],
+["24300","24660","24675","25200"],
+["25510","25890","25910","26500"],
+["26780","27180","27205","27825"],
+["28120","28540","28565","29225"],
+["29520","29960","29995","30675","32000*"],
+["31000","31460","31500","32210","33600"],
+["32560","33030","33075","33820","35280"],
+["34200","34680","34720","35510","37100"],
+["35930","36410","36500","37285","38960"],
+["37770","38230","38325","39150","40920","45100*","45600*","45900*","46400*"],
+["39650","40140","40240","41110","42970","47355","47880","48190","48720"],
+["41680","42150","42250","43165","45120","49720","50275","50600","51150"],
+["43800","44260","44360","45325","47380","52205","52785","53130","53700"],
+["46030","46460","46580","47590","49750","54815","55425","55780","56385"],
+["48350","48780","48910","49970","52240","57555","58195","58570","59190"],
+["50900**","51900**","51950","52500","54860","60430","61100","61490","62100"],
+["","","54550","55125","57610","63450","64150","64580","65050"],
+["","","56800**","58000**","60490","66620","67360","67790","68200"],
+["","","","","63520","69950","70730","71180","71800"],
+["","","","","66700","73445","74265","74740","74900"],
+["","","","","70035","77115","77975","78420","78600"],
+["","","","","73540","80970","81870","82380","82500"],
+["","","","","77300**","85015","85965","86450","86600"],
+["","","","","","89265","90260","90770","90900"],
+["","","","","","93730","94770","95300","95420"],
+["","","","","","98415**","99510","100065","100190"],
+["","","","","","","104885**","105070**","105100"],
+["","","","","","","","","108800**"]
+];
+
+const ALLOWANCES=[
+{id:'goodConduct',label:'সু-আচরণ'},
+{id:'skillAllowance',label:'দক্ষতা ভাতা'},
+{id:'defenseAllowance',label:'প্রতিরক্ষা ভাতা'},
+{id:'medicalAllowance',label:'চিকিৎসা ভাতা'},
+{id:'tiffinAllowance',label:'টিফিন ভাতা'},
+{id:'transportAllowance',label:'যাতায়াত ভাতা'},
+{id:'educationAllowance',label:'শিক্ষা ভাতা'},
+{id:'mobileAllowance',label:'মোবাইল ভাতা'},
+{id:'otherAllowance',label:'অন্যান্য ভাতা'}
+];
+
+const cell=(y,c)=>{
+const t=(S[y-1]||[])[c];
+if(!t)return null;
+const m=t.match(/^(\d+)(\*{0,2})$/);
+return {v:+m[1],t:m[2].length===2?'max':m[2]?'min':''};
+};
+
+const yearsOf=c=>
+S.map((_,i)=>cell(i+1,c)?i+1:0).filter(Boolean);
+
+const rankEl=$('rank');
+const yearEl=$('year');
+const yWrap=$('yWrap');
+const houseWrap=$('houseWrap');
+const customBasicEl=$('customBasic');
+const basicShareEl=$('basicShare');
+const houseTypeEl=$('houseType');
+const houseEl=$('houseRent');
+const houseModeEl=$('houseMode');
+const rentMsgEl=$('rentMsg');
+const otherDeductionEl=$('otherDeduction');
+const resetBtn=$('resetBtn');
+const out=$('out');
+
+const allowanceItems=ALLOWANCES.map(a=>({
+...a,el:$(a.id)
+}));
+
+RANKS.forEach((r,i)=>{
+rankEl.add(new Option(r.n,i));
+});
+
+// সম্পূর্ণ বেতন স্কেল
+
+$('full').innerHTML=
+'<thead><tr><th>বছর</th>'+
+RANKS.slice(0,9).map(r=>`<th>${r.s}</th>`).join('')+
+'</tr></thead><tbody>'+
+S.map((_,i)=>
+'<tr><th>'+bn(i+1)+'</th>'+
+Array.from({length:9},(_,c)=>{
+const v=cell(i+1,c);
+return `<td data-y="${i+1}" data-c="${c}">
+${v?fmt(v.v)+(v.t==='max'?'**':v.t==='min'?'*':''):'—'}
+</td>`;
+}).join('')+
+'</tr>').join('')+
+'</tbody>';
+
+// বাংলা ও ইংরেজি সংখ্যা
+
+function normalizeNum(raw){
+return String(raw||'').trim()
+.replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d))
+.replace(/,/g,'')
+.replace(/[৳%]/g,'')
+.replace(/\s+/g,'');
+}
+
+function parseAmount(raw){
+const s=normalizeNum(raw);
+if(!s)return 0;
+const n=Number(s);
+return Number.isFinite(n)?Math.max(0,n):0;
+}
+
+// বাসা ভাড়া হিসাব
+
+function parseHouseRent(raw,mode,type){
+
+const s=normalizeNum(raw);
+
+if(mode==='none'||!s){
+return {mode:'none',value:0,valid:true,msg:''};
+}
+
+const num=Number(s);
+
+if(!Number.isFinite(num)){
+return {mode:'none',value:0,valid:false,msg:'সঠিক সংখ্যা লিখুন'};
+}
+
+const value=Math.abs(num);
+
+if(type==='percent'&&(value<10||value>100)){
+return {
+mode:'none',
+value:0,
+valid:false,
+msg:'পার্সেন্টেজ ১০ থেকে ১০০ এর মধ্যে হতে হবে'
+};
+}
+
+return {mode,value,valid:true,msg:''};
+}
+
+// ভাড়া ইনপুট আপডেট
+
+function syncHouseUI(){
+
+const isAmount=houseTypeEl.value==='amount';
+
+houseEl.placeholder=isAmount
+?'টাকার পরিমাণ লিখুন'
+:'১০ থেকে ১০০ লিখুন';
+
+houseModeEl.options[0].textContent=
+isAmount?'৳ ০':'০%';
+}
+
+// নির্বাচিত পদবি ও বছরের মূল বেতন
+
+function getSelected(){
+
+const r=RANKS[rankEl.value];
+
+if(!r)return null;
+
+const y=r.fixed?null:Number(yearEl.value);
+
+const cur=r.fixed
+?{v:r.fixed,t:'fixed'}
+:cell(y,r.c);
+
+if(!cur)return null;
+
+return {r,y,cur};
+}
+
+// মূল বেতন স্কেল থেকে বসানো
+
+function setBasicFromScale(){
+
+const selected=getSelected();
+
+if(!selected)return;
+
+customBasicEl.value=selected.cur.v;
+}
+
+// বেতন হিসাব
+
+function show(){
+
+const selected=getSelected();
+
+if(!selected)return;
+
+const {r,y,cur}=selected;
+
+const originalBasic=parseAmount(customBasicEl.value);
+
+const sharePct=Number(basicShareEl.value)||100;
+
+const effectiveBasic=originalBasic*(sharePct/100);
+
+const parsed=parseHouseRent(
+houseEl.value,
+houseModeEl.value,
+houseTypeEl.value
+);
+
+rentMsgEl.textContent=parsed.msg;
+
+const allowanceVals=allowanceItems.map(item=>({
+label:item.label,
+val:parseAmount(item.el.value)
+}));
+
+const extraAllowances=allowanceVals.reduce(
+(sum,item)=>sum+item.val,0
+);
+
+const otherDeduction=parseAmount(otherDeductionEl.value);
+
+const rentAmt=parsed.valid&&parsed.mode!=='none'
+?(houseTypeEl.value==='amount'
+?parsed.value
+:effectiveBasic*parsed.value/100)
+:0;
+
+const delta=parsed.mode==='deduct'
+?-rentAmt
+:parsed.mode==='add'
+?rentAmt:0;
+
+const grossMonthly=
+effectiveBasic+delta+extraAllowances-otherDeduction;
+
+const rentDisplay=parsed.mode==='deduct'
+?'- '+TAKA+fmt(rentAmt)
+:parsed.mode==='add'
+?'+ '+TAKA+fmt(rentAmt)
+:TAKA+'০';
+
+const rentSummary=parsed.mode==='none'
+?(houseTypeEl.value==='amount'?'৳ ০':'০%')
+:houseTypeEl.value==='amount'
+?TAKA+fmt(parsed.value)
+:bn(parsed.value)+'%';
+
+const next= r.fixed?null:cell(y+1,r.c);
+
+const nextBasic=next
+?next.v*(sharePct/100):null;
+
+const nextRent=next&&parsed.valid&&parsed.mode!=='none'
+?(houseTypeEl.value==='amount'
+?parsed.value
+:nextBasic*parsed.value/100):0;
+
+const nextAdj=next
+?nextBasic+
+(parsed.mode==='deduct'?-nextRent:
+parsed.mode==='add'?nextRent:0)+
+extraAllowances-otherDeduction
+:null;
+
+const breakdownRows=allowanceVals.map(item=>`
+<div class="breakdown-row">
+<span>${item.label}</span>
+<strong>${TAKA}${fmt(item.val)}</strong>
+</div>
+`).join('');
+
+const tagTxt={
+min:'সর্বনিম্ন বেতন (*)',
+max:'সর্বোচ্চ বেতন (**)',
+fixed:'নির্ধারিত বেতন',
+'':'স্কেল অনুযায়ী বেতন'
+}[cur.t];
+
+const ys=r.fixed?[]:yearsOf(r.c);
+
+const max=r.fixed?1:
+Math.max(...ys.map(x=>cell(x,r.c).v));
+
+const bars=ys.map(x=>{
+const v=cell(x,r.c).v;
+return `<div class="bar ${x===y?'on':''}"
+style="height:${(v/max*125).toFixed(1)}px"
+title="${bn(x)} বছর: ${TAKA}${fmt(v)}"></div>`;
+}).join('');
+
+const labels=ys.map(x=>
+`<span>${x===y||x%5===0?bn(x):''}</span>`
+).join('');
+
+out.innerHTML=`
+
+<div class="res">
+
+<div class="rank-name">
+🎖️ ${r.n}
+${r.fixed?'':' · '+bn(y)+' বছর চাকরি'}
+</div>
+
+<div class="amount">
+${TAKA}${fmt(grossMonthly)}
+</div>
+
+<span class="tag">
+${tagTxt}
+</span>
+
+<div class="grid2">
+
+<div class="mini">
+<small>মূল বেতন (আপনার দেওয়া)</small>
+<b>${TAKA}${fmt(originalBasic)}</b>
+</div>
+
+<div class="mini">
+<small>কার্যকর বেসিক (${bn(sharePct)}%)</small>
+<b>${TAKA}${fmt(effectiveBasic)}</b>
+</div>
+
+<div class="mini">
+<small>বাসা ভাড়া (${rentSummary})</small>
+<b>${rentDisplay}</b>
+</div>
+
+<div class="mini">
+<small>মোট ভাতা (৯টি)</small>
+<b>+ ${TAKA}${fmt(extraAllowances)}</b>
+</div>
+
+<div class="mini">
+<small>অন্যান্য কর্তন</small>
+<b>- ${TAKA}${fmt(otherDeduction)}</b>
+</div>
+
+<div class="mini">
+<small>বার্ষিক বেতন (১২ মাস)</small>
+<b>${TAKA}${fmt(grossMonthly*12)}</b>
+</div>
+
+<div class="mini" style="grid-column:1/-1">
+<small>পরের বছরের স্কেল অনুযায়ী আনুমানিক বেতন</small>
+<b>${nextAdj!==null?TAKA+fmt(nextAdj):'—'}</b>
+</div>
+
+</div>
+
+<div class="breakdown">
+
+<div class="breakdown-h">
+📋 ভাতাগুলোর আলাদা হিসাব
+</div>
+
+<div class="breakdown-grid">
+${breakdownRows}
+</div>
+
+</div>
+
+</div>
+
+${r.fixed?'':`
+<div class="chart-h">
+📈 ${r.s} এর মূল বেতন বৃদ্ধির ধাপ
+</div>
+<div class="chart">${bars}</div>
+<div class="axis">${labels}</div>
+`}
+
+`;
+}
+
+// হিসাব আপডেট
+
+function refresh(){
+if(rankEl.value==='')return;
+show();
+}
+
+// পদবি পরিবর্তন
+
+function onRank(){
+
+const r=RANKS[rankEl.value];
+
+if(!r){
+yWrap.hidden=true;
+houseWrap.hidden=true;
+out.innerHTML='<p class="hint">👆 উপরে থেকে আপনার পদবি বেছে নিন</p>';
+return;
+}
+
+houseWrap.hidden=false;
+
+if(r.fixed){
+
+yWrap.hidden=true;
+
+setBasicFromScale();
+show();
+
+return;
+}
+
+yWrap.hidden=false;
+
+const ys=yearsOf(r.c);
+
+yearEl.innerHTML=ys.map(y=>
+`<option value="${y}">${bn(y)} বছর</option>`
+).join('');
+
+setBasicFromScale();
+show();
+}
+
+// রিসেট
+
+function resetExtras(){
+
+basicShareEl.value='100';
+
+houseTypeEl.value='percent';
+syncHouseUI();
+
+houseEl.value='';
+houseModeEl.value='none';
+
+allowanceItems.forEach(item=>{
+item.el.value='';
+});
+
+otherDeductionEl.value='';
+
+setBasicFromScale();
+
+refresh();
+}
+
+// ইভেন্ট
+
+rankEl.addEventListener('change',onRank);
+
+yearEl.addEventListener('change',()=>{
+setBasicFromScale();
+refresh();
+});
+
+customBasicEl.addEventListener('input',refresh);
+
+basicShareEl.addEventListener('change',refresh);
+
+houseTypeEl.addEventListener('change',()=>{
+syncHouseUI();
+refresh();
+});
+
+houseEl.addEventListener('input',()=>{
+
+const raw=houseEl.value.trim();
+
+if(raw.startsWith('-')&&houseModeEl.value==='none'){
+houseModeEl.value='deduct';
+}
+else if(raw.startsWith('+')&&houseModeEl.value==='none'){
+houseModeEl.value='add';
+}
+
+refresh();
+});
+
+houseModeEl.addEventListener('change',()=>{
+if(houseModeEl.value==='none'){
+houseEl.value='';
+}
+refresh();
+});
+
+allowanceItems.forEach(item=>{
+item.el.addEventListener('input',refresh);
+});
+
+otherDeductionEl.addEventListener('input',refresh);
+
+resetBtn.addEventListener('click',resetExtras);
+
+syncHouseUI();
+onRank();
+
+</script>
+
+</body>
+</html>
