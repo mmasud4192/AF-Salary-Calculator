@@ -1,0 +1,23 @@
+{
+  "name": "সশস্ত্র বাহিনী বেতন ক্যালকুলেটর",
+  "short_name": "বেতন ক্যালকুলেটর",
+  "description": "বাংলাদেশ সশস্ত্র বাহিনী বেতন ক্যালকুলেটর",
+  "start_url": "/AF-Salary-Calculator/",
+  "scope": "/AF-Salary-Calculator/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f1dc",
+  "theme_color": "#34451d",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
